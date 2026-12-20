@@ -125,7 +125,4 @@ void UnDirectedweightList(){
     PrintList(adjList);
 }
 
-int main(){
-    UnDirectedweightList();
-    return 0;
-}
+cc
