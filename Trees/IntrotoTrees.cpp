@@ -1,23 +1,35 @@
 #include<bits/stdc++.h>
 using namespace std;
-
-struct Node{
-    int data;
-    Node *left;
-    Node *right;
-    Node(int data){
-        this->data = data;
-        left = right = nullptr; 
+struct TreeNode
+{
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+    TreeNode(int val){
+        this->val = val;
+        left = right = nullptr;
     }
 };
 
-int main(){
-    Node *tree = new Node(1);
-    tree->left = new Node(2);
-    tree->right = new Node(3);
+void PreOrder(TreeNode* root){
+    if(root==nullptr)
+    return;
 
-    cout<<tree->left->data<<endl;
-    cout<<tree->right->data<<endl;
-    cout<<tree->data<<endl;
+    cout<<root->val<<" ";
+    PreOrder(root->left);
+    PreOrder(root->right);
+}
+
+int main(int argc, char const *argv[])
+{
+    TreeNode *tree = new TreeNode(1);
+    tree->left = new TreeNode(2);
+    tree->left->left = new TreeNode(3);
+    tree->left->right = new TreeNode(4);
+    tree->right = new TreeNode(5);
+    tree->right->left = new TreeNode(6);
+    tree->right->right = new TreeNode(7);
+
+    PreOrder(tree);
     return 0;
 }
